@@ -1,0 +1,35 @@
+/* Custom CSS to enforce White Background on Active Level */
+
+/* 1. Target the Active List Item (.page-item.active) */
+.pagination .page-item.active {
+    /* Ensures the list item doesn't interfere with the link's style */
+    z-index: 3;
+}
+
+/* 2. Target the Link inside the Active List Item (.page-link) */
+/* Use !important only if absolutely necessary, but higher specificity is better */
+.pagination .page-item.active .page-link {
+    /* Set the background to white */
+    background-color: white !important; 
+    
+    /* Set the border color to match the text/focused color (e.g., Bootstrap primary blue) */
+    border-color: var(--bs-primary, #0d6efd) !important; 
+    
+    /* Set the text color to the primary color to show focus */
+    color: var(--bs-primary, #0d6efd) !important; 
+    
+    /* Optional: Remove the box-shadow that Bootstrap often adds to active elements */
+    box-shadow: none !important; 
+}
+
+/* 3. Ensure links stay primary/blue when not active but hovered over (optional enhancement) */
+.pagination .page-item .page-link:hover {
+    color: var(--bs-primary, #0d6efd);
+}
+
+/* 4. Ensure the links stay styled correctly on hover/focus */
+.pagination .page-item.active .page-link:focus,
+.pagination .page-item.active .page-link:hover {
+    background-color: white !important; /* Keep it white */
+    color: var(--bs-primary, #0d6efd) !important; /* Keep text primary color */
+}

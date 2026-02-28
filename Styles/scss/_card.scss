@@ -1,0 +1,32 @@
+// Custom Card styles extending the base Bootstrap card
+.custom-card {
+    // 1. Customize the appearance using your SCSS variables
+    background-color: var(--bs-white); // Use Bootstrap's CSS variables if available
+    border: 1px solid var(--bs-gray-300); // Light gray border
+
+    // 2. Adjust border-radius (using the variable you defined in _variables.scss)
+    border-radius: $border-radius; 
+
+    // 3. Add a soft box-shadow
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+
+    // 4. Add a subtle hover effect (optional)
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    
+    &:hover {
+        transform: translateY(-2px); // Lift the card slightly
+        box-shadow: 0 8px 12px rgba(0, 0, 0, 0.1); // Stronger shadow on hover
+    }
+
+    // 5. Customize nested elements like the header
+    .card-header {
+        background-color: $primary; // Use your custom $primary variable
+        color: white; // Ensure text is readable
+        border-bottom: none;
+    }
+
+    // 6. Target the body
+    .card-body {
+        padding: $spacer * 1.5; // Use your custom $spacer variable for padding
+    }
+}

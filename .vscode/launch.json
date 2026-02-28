@@ -1,0 +1,65 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        // -----------------------------------------------------------------
+        // 1. SERVER: Launch Express Backend
+        // -----------------------------------------------------------------
+        {
+            "name": "Server: Launch Express (Port 3000)",
+            "request": "launch",
+            "type": "node",
+            
+            // CRUCIAL: Node executable arguments to run your server script
+            "runtimeExecutable": "npm",
+            "runtimeArgs": [
+                "run",
+                "start:server" // *** Adjust this name to match your npm script 
+                         //     that starts your Express server (e.g., 'start' or 'dev') ***
+            ],
+            
+            "port": 9229, // Node's default internal debug port (do not change this)
+            
+            // Root directory for the debugger to resolve file paths
+            "cwd": "${workspaceFolder}", 
+            
+            // Setting the environment variable to ensure Express runs on 3000
+            "env": {
+                "PORT": "3000" 
+            },
+            "outputCapture": "std",
+            "sourceMaps": true
+        },
+        
+        // -----------------------------------------------------------------
+        // 2. CLIENT: Debug Browser (Attach to Vite/React)
+        // -----------------------------------------------------------------
+        {
+            "name": "Client: Debug Browser (Port 5173)",
+            "request": "launch",
+            "type": "msedge", // Use 'chrome' if you prefer Google Chrome
+            
+            // CRUCIAL: URL for your React/Vite development server
+            "url": "http://localhost:5173", 
+            
+            // Tells the debugger where to find the original source files
+            "webRoot": "${workspaceFolder}/src", 
+            "sourceMaps": true,
+            "runtimeArgs": [
+                "--remote-debugging-port=9222" // Standard port for remote debugging
+            ]
+        }
+    ],
+    
+    // -----------------------------------------------------------------
+    // 3. COMPOUND: Launch Both Simultaneously
+    // -----------------------------------------------------------------
+    "compounds": [
+        {
+            "name": "Full Stack: Node/Express + React",
+            "configurations": [
+                "Server: Launch Express (Port 3000)", 
+                "Client: Debug Browser (Port 5173)"
+            ]
+        }
+    ]
+}

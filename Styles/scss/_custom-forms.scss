@@ -1,0 +1,8 @@
+@use '../../Styles/scss/variables';
+.custom-form-text {
+    color: black;
+}
+.custom-form {
+    background-color: variables.$secondary-bg ;
+    width: 'auto';
+}

@@ -1,0 +1,47 @@
+// Styles/scss/main.scss (Use this revised, correct order)
+
+// 1. --- BOOTSTRAP FUNCTIONS & MIXINS (CRITICAL FIRST STEP) ---
+// These files contain the logic and *define* essential internal variables like $prefix.
+
+@import "../../frontend/node_modules/bootstrap/scss/functions";
+@import "../../frontend/node_modules/bootstrap/scss/mixins";
+
+// 2. --- CUSTOM VARIABLES ---
+// Import your custom overrides here (e.g., your _variables.scss file)
+@import "../../Styles/scss/_variables";
+
+
+// 3. --- BOOTSTRAP VARIABLES & UTILITIES (The files that use $prefix) ---
+// PHASE 3: CORE CONFIGURATION
+@import "../../frontend/node_modules/bootstrap/scss/variables";
+@import "../../frontend/node_modules/bootstrap/scss/maps"; 
+@import "../../frontend/node_modules/bootstrap/scss/utilities"; 
+@import "../../frontend/node_modules/bootstrap/scss/root";
+@import "../../frontend/node_modules/bootstrap/scss/reboot";
+@import "../../frontend/node_modules/bootstrap/scss/type";
+
+// PHASE 4: SELECTIVE COMPONENTS
+@import "../../frontend/node_modules/bootstrap/scss/grid";
+@import "../../frontend/node_modules/bootstrap/scss/buttons";
+@import "../../frontend/node_modules/bootstrap/scss/card";
+@import "../../frontend/node_modules/bootstrap/scss/navbar";
+@import "../../frontend/node_modules/bootstrap/scss/dropdown";
+
+// This enables generating utility classes based on your variables.
+@import "../../frontend/node_modules/bootstrap/scss/utilities/api";
+@import "../../frontend/node_modules/bootstrap/scss/buttons";
+@import "../../frontend/node_modules/bootstrap/scss/card";
+@import "../../frontend/node_modules/bootstrap/scss/forms/form-control";
+@import "../../frontend/node_modules/bootstrap/scss/forms/form-text";
+@import "../../frontend/node_modules/bootstrap/scss/forms";
+@import "../../frontend/node_modules/bootstrap/scss/forms/input-group";
+
+// Generates final utilities based on all prior settings
+@import "../../frontend/node_modules/bootstrap/scss/utilities/api";
+@import "../../frontend/node_modules/bootstrap/scss/bootstrap.scss";
+
+// PHASE 5: YOUR CUSTOM SCSS
+@import "../../Styles/scss/_card";
+@import "../../Styles/scss/_dropdown";
+@import "../../Styles/scss/custom-forms";
+@import "../../Styles/scss/pagination"
